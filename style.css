@@ -1,0 +1,233 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 30px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-size: 28px;
+  color: #d4af37;
+  margin-bottom: 5px;
+}
+
+#locationStatus {
+  font-size: 14px;
+  color: #cfd8dc;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+}
+
+.search-box button {
+  padding: 12px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #d4af37;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.search-box button:hover {
+  background: #f1c40f;
+}
+
+.times-card {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 15px;
+  padding: 15px;
+}
+
+.loading {
+  text-align: center;
+  color: #cfd8dc;
+  padding: 10px;
+}
+
+.prayer-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 18px;
+}
+
+.prayer-row:last-child {
+  border-bottom: none;
+}
+
+.prayer-row strong {
+  color: #f8f9fa;
+}
+
+.prayer-row span {
+  color: #d4af37;
+  font-weight: bold;
+}
+
+footer {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.secondary-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 15px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.links {
+  font-size: 12px;
+  color: #b0bec5;
+}
+
+.links a {
+  color: #d4af37;
+  text-decoration: none;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+/* Modals (Pop-ups) */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #1c2e36;
+  border: 1px solid #d4af37;
+  padding: 25px;
+  border-radius: 16px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.modal-content h2 {
+  color: #d4af37;
+  margin-bottom: 12px;
+}
+
+.modal-content p {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  color: #eceff1;
+}
+
+.small-text {
+  font-size: 12px !important;
+  color: #b0bec5 !important;
+}
+
+.small-text a {
+  color: #d4af37;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-accept, .btn-decline {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-accept {
+  background: #2e7d32;
+  color: white;
+}
+
+.btn-accept:hover {
+  background: #388e3c;
+}
+
+.btn-decline {
+  background: #c62828;
+  color: white;
+}
+
+.btn-decline:hover {
+  background: #d32f2f;
+}
+
+.privacy-text {
+  text-align: left;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 15px;
+  padding-right: 5px;
+}
