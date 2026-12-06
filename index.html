@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gebetszeiten & Mekka Azan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Gebetszeiten</h1>
+      <p id="locationStatus">Standort wird geladen...</p>
+    </header>
+
+    <!-- Städtesuche -->
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Stadt weltweit (z. B. Berlin, Mekka, Tokio)...">
+      <button id="searchBtn">Suchen</button>
+    </div>
+
+    <!-- Gebetszeiten Liste -->
+    <div id="times" class="times-card">
+      <p class="loading">Lade Gebetszeiten...</p>
+    </div>
+
+    <!-- Footer mit Privacy Policy & Einstellungen -->
+    <footer>
+      <button id="testBtn" class="secondary-btn">Mekka Azan & Handy-Nachricht testen</button>
+      <button id="stopAzanBtn" class="secondary-btn" style="display: none; background: #c62828;">Azan stoppen</button>
+      <div class="links">
+        <a href="#" id="openPrivacy">Datenschutz (Privacy Policy)</a> | 
+        <a href="#" id="resetSettings">Einstellungen zurücksetzen</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Pop-up beim ersten Besuch oder wenn beim Testen noch nicht erlaubt wurde -->
+  <div id="setupModal" class="modal">
+    <div class="modal-content">
+      <h2>Berechtigungen aktivieren</h2>
+      <p>Möchtest du deinen Standort freigeben, Handy-Benachrichtigungen erhalten und den Mekka-Azan zur Gebetszeit abspielen?</p>
+      <p class="small-text">Mit Klick auf „Akzeptieren“ stimmst du unserer <a href="#" id="modalPrivacyLink">Datenschutzerklärung</a> zu.</p>
+      <div class="modal-buttons">
+        <button id="acceptBtn" class="btn-accept">Akzeptieren</button>
+        <button id="declineBtn" class="btn-decline">Ablehnen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Datenschutzerklärung (Privacy Policy) Pop-up -->
+  <div id="privacyModal" class="modal">
+    <div class="modal-content">
+      <h2>Datenschutzerklärung</h2>
+      <div class="privacy-text">
+        <p><strong>1. Standortdaten:</strong> Dein Standort wird nur lokal im Browser genutzt, um die genauen Gebetszeiten über die Aladhan API abzurufen. Es werden keine Daten auf eigenen Servern gespeichert.</p>
+        <p><strong>2. Lokaler Speicher (LocalStorage):</strong> Deine Auswahl wird in deinem Browser gespeichert, damit das Pop-up beim normalen Öffnen nicht erneut erscheint.</p>
+        <p><strong>3. Benachrichtigungen & Audio:</strong> Werden nur nach deiner ausdrücklichen Zustimmung aktiviert.</p>
+      </div>
+      <button id="closePrivacy" class="btn-accept">Schließen</button>
+    </div>
+  </div>
+
+  <!-- Mekka Azan Audio (Link wird sicher in app.js gesetzt) -->
+  <audio id="azanAudio" preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
