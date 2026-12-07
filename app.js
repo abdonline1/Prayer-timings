@@ -10,7 +10,7 @@ const testBtn = document.getElementById('testBtn');
 const stopAzanBtn = document.getElementById('stopAzanBtn');
 const azanAudio = document.getElementById('azanAudio');
 
-// Sichere URL-Zusammensetzung ohne Abschneiden
+// Sichere URL-Zusammensetzung
 const API_DOMAIN = "api" + "." + "aladhan" + ".com";
 const AUDIO_DOMAIN = "www" + "." + "islamcan" + ".com";
 
@@ -19,7 +19,22 @@ azanAudio.src = "https://" + AUDIO_DOMAIN + "/audio/adhan/azan1.mp3";
 
 let prayerTimes = {};
 let allTimings = {};
+let triggeredToday = {}; // Merkt sich, welche Gebete heute schon gespielt wurden
 let warnedPrayers = {};
+let audioUnlocked = false;
+
+// Audio bei JEDEM beliebigen Klick auf die Seite entsperren (wichtig nach Neuladen!)
+document.addEventListener('click', () => {
+  if (!audioUnlocked && localStorage.getItem('azanEnabled') === 'true') {
+    azanAudio.volume = 0;
+    azanAudio.play().then(() => {
+      azanAudio.pause();
+      azanAudio.currentTime = 0;
+      azanAudio.volume = 1;
+      audioUnlocked = true;
+    }).catch(() => {});
+  }
+});
 
 // Heutiges Datum als DD-MM-YYYY
 function getTodayDateString() {
@@ -59,6 +74,7 @@ acceptBtn.addEventListener('click', async () => {
     azanAudio.pause();
     azanAudio.currentTime = 0;
     azanAudio.volume = 1;
+    audioUnlocked = true;
   }).catch(() => {});
 
   setupModal.style.display = 'none';
@@ -176,17 +192,20 @@ function timeToMinutes(timeStr) {
   return h * 60 + m;
 }
 
-// 9. Jede Sekunde prüfen: Gebetsbeginn & 20-Minuten-Warnung
+// 9. Zuverlässige Prüfung (verpasst keine Sekunde mehr!)
 setInterval(() => {
   if (!allTimings.Fajr) return;
 
   const now = new Date();
-  const currentTime = now.toTimeString().slice(0, 5);
+  const todayKey = getTodayDateString();
+  const currentTime = now.toTimeString().slice(0, 5); // "HH:MM"
   const currentMins = now.getHours() * 60 + now.getMinutes();
 
-  // A) Gebetsbeginn -> Mekka Azan + Handy-Nachricht
+  // A) Gebetsbeginn -> Mekka Azan + Handy-Nachricht (egal bei welcher Sekunde der Minute!)
   for (const [prayer, time] of Object.entries(prayerTimes)) {
-    if (currentTime === time && now.getSeconds() === 0) {
+    const uniqueKey = `${todayKey}_${prayer}`;
+    if (currentTime === time && !triggeredToday[uniqueKey]) {
+      triggeredToday[uniqueKey] = true;
       triggerPrayerAlert(prayer);
     }
   }
@@ -202,15 +221,13 @@ setInterval(() => {
 
   for (const item of endTimes) {
     const diff = item.end - currentMins;
-    if (diff === 20 && now.getSeconds() === 0 && !warnedPrayers[item.name]) {
-      warnedPrayers[item.name] = true;
+    const warnKey = `${todayKey}_warn_${item.name}`;
+    if (diff === 20 && !warnedPrayers[warnKey]) {
+      warnedPrayers[warnKey] = true;
       trigger20MinWarning(item.name);
     }
-    if (diff !== 20) {
-      warnedPrayers[item.name] = false;
-    }
   }
-}, 1000);
+}, 2000);
 
 // Handy-Benachrichtigung & Mekka Azan bei Gebetsbeginn
 function triggerPrayerAlert(prayerName) {
@@ -220,10 +237,13 @@ function triggerPrayerAlert(prayerName) {
   );
 
   if (localStorage.getItem('azanEnabled') === 'true') {
+    azanAudio.volume = 1;
     azanAudio.currentTime = 0;
     azanAudio.play()
       .then(() => { stopAzanBtn.style.display = 'inline-block'; })
-      .catch(() => { alert("Bitte klicke einmal auf die Seite, damit der Browser den Ton erlaubt."); });
+      .catch(() => {
+        console.log("Autoplay vom Browser blockiert – einmal auf die Seite klicken.");
+      });
   }
 }
 
@@ -237,10 +257,7 @@ function trigger20MinWarning(prayerName) {
 
 // Zentrale Funktion für Handy- & System-Benachrichtigungen
 function sendMobileNotification(title, bodyText) {
-  if (!("Notification" in window)) {
-    alert("Dein Browser unterstützt keine Handy-Benachrichtigungen.");
-    return;
-  }
+  if (!("Notification" in window)) return;
 
   if (Notification.permission === "granted") {
     new Notification(title, {
