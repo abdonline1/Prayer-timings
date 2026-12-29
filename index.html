@@ -30,6 +30,8 @@
     <footer>
       <button id="testBtn" class="secondary-btn">Mekka Azan & Handy-Nachricht testen</button>
       <button id="stopAzanBtn" class="secondary-btn" style="display: none; background: #c62828;">Azan stoppen</button>
+      <p id="alertStatus" class="small-text" role="status" aria-live="polite"></p>
+      <p class="small-text">Seite und Browser müssen aktiv bleiben; bei geschlossenem oder angehaltenem Browser gibt es keinen zuverlässigen Alarm. Benachrichtigungen müssen erlaubt sein. Auf dem iPhone muss die Seite zum Home-Bildschirm hinzugefügt werden.</p>
       <div class="links">
         <a href="#" id="openPrivacy">Datenschutz (Privacy Policy)</a> | 
         <a href="#" id="resetSettings">Einstellungen zurücksetzen</a>
@@ -64,7 +66,7 @@
   </div>
 
   <!-- Mekka Azan Audio (Link wird sicher in app.js gesetzt) -->
-  <audio id="azanAudio" preload="auto"></audio>
+  <audio id="azanAudio" preload="auto" playsinline></audio>
 
   <script src="app.js"></script>
 </body>
