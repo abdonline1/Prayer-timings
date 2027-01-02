@@ -11,7 +11,7 @@ body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   padding: 20px;
 }
 
@@ -23,6 +23,7 @@ body {
   padding: 30px;
   width: 100%;
   max-width: 440px;
+  margin: auto;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
@@ -78,6 +79,79 @@ header h1 {
   background: rgba(0, 0, 0, 0.25);
   border-radius: 15px;
   padding: 15px;
+}
+
+.travel-card {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 15px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.travel-card h2 {
+  color: #d4af37;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.travel-card > p {
+  color: #cfd8dc;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.travel-card label {
+  display: block;
+  color: #eceff1;
+  font-size: 13px;
+}
+
+.trip-fields input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #222;
+  font-size: 14px;
+}
+
+.hotel-search-button {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #d4af37;
+  color: #111;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.trip-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.trip-fields input {
+  display: block;
+  margin-top: 5px;
+}
+
+.trip-result {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.trip-result {
+  margin-bottom: 10px;
 }
 
 .loading {
@@ -230,4 +304,15 @@ footer {
   overflow-y: auto;
   margin-bottom: 15px;
   padding-right: 5px;
+}
+
+@media (max-width: 420px) {
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
 }

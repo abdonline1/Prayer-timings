@@ -26,6 +26,25 @@
       <p class="loading">Lade Gebetszeiten...</p>
     </div>
 
+    <section class="travel-card" aria-labelledby="travelTitle">
+      <h2 id="travelTitle">Hotels suchen</h2>
+      <p>Gib ein Reiseziel und deine Reisedaten ein. Hotels, aktuelle Preise, Bewertungen und Filter werden direkt auf Booking.com angezeigt.</p>
+      <form id="hotelSearchForm" action="https://www.booking.com/searchresults.html" method="get" target="_blank" rel="noopener noreferrer">
+        <div class="trip-fields">
+          <label for="destinationInput">Reiseziel <input id="destinationInput" name="ss" type="text" placeholder="z. B. Stockholm, Schweden" required></label>
+          <label for="tripDate">Anreise <input id="tripDate" name="checkin" type="date" required></label>
+          <label for="tripNights">Nächte <input id="tripNights" type="number" min="1" max="60" value="14" required></label>
+          <label for="tripGuests">Erwachsene <input id="tripGuests" name="group_adults" type="number" min="1" max="20" value="5" required></label>
+          <label for="tripRooms">Zimmer <input id="tripRooms" name="no_rooms" type="number" min="1" max="10" value="1" required></label>
+        </div>
+        <input id="tripCheckout" name="checkout" type="hidden">
+        <input name="group_children" type="hidden" value="0">
+        <button class="hotel-search-button" type="submit">Hotels & Preise suchen</button>
+      </form>
+      <p id="hotelSearchStatus" class="trip-result" role="status" aria-live="polite"></p>
+      <p class="small-text">Die Suche öffnet ausschließlich Booking.com. Verfügbarkeit und Preise kommen live von Booking.com; gebucht wird dort direkt.</p>
+    </section>
+
     <!-- Footer mit Privacy Policy & Einstellungen -->
     <footer>
       <button id="testBtn" class="secondary-btn">Mekka Azan & Handy-Nachricht testen</button>
